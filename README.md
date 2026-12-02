@@ -78,115 +78,18 @@ Save your:
 
 ---
 
-## Step 3 — Fork This Repository
+## Step 3 — Configure Your GroupMe Callback
 
-Fork this repository to your GitHub account.
-
----
-
-## Step 4 — Create a Northflank Account
-
-Visit:
-
-https://northflank.com
-
-Sign in using GitHub.
-
----
-
-## Step 5 — Create a Project
-
-Click **New Project**.
-
-Name it anything you'd like.
-
-Example:
+In the GroupMe bot settings scroll to the bottom and find Callback URL
+paste in this link but with your GroupMe bot id instead:
 
 ```
-GroupCord
+https://disme--groupcord--k6f5cwlswpmz.code.run/webhook/groupme/YOUR-BOT-ID
 ```
 
 ---
 
-## Step 6 — Create a Service
-
-Inside your project:
-
-Click **Create Service**
-
-Choose:
-
-**From Git Repository**
-
-Select your fork of **GroupCord**.
-
-Deployment Type:
-
-**Buildpack**
-
----
-
-## Step 7 — Configure Runtime Variables
-
-Add the following Runtime Variables:
-
-```env
-DISCORD_TOKEN=YOUR_DISCORD_BOT_TOKEN
-
-CLIENT_ID=YOUR_DISCORD_APPLICATION_ID
-
-GUILD_ID=YOUR_DISCORD_SERVER_ID
-
-GROUPME_ACCESS_TOKEN=YOUR_GROUPME_ACCESS_TOKEN
-
-GROUPME_BOT_ID=YOUR_GROUPME_BOT_ID
-
-PORT=3000
-```
-
-Click **Create Service**.
-
-Wait until the logs display:
-
-```
-🚀 GroupCord is online!
-```
-
----
-
-## Step 8 — Configure Your GroupMe Callback
-
-Northflank will generate a public URL similar to:
-
-```
-https://groupcord-xxxxx.code.run
-```
-
-Copy the URL.
-
-Return to:
-
-https://dev.groupme.com/bots
-
-Edit your GroupMe bot.
-
-Set the Callback URL to:
-
-```
-https://YOUR-NORTHFLANK-URL/webhook/groupme/YOUR_GROUPME_BOT_ID
-```
-
-Example:
-
-```
-https://groupcord-abc123.code.run/webhook/groupme/325cf6495ff62383cae340bec9
-```
-
-Save your changes.
-
----
-
-## Step 9 — Create Your First Bridge
+## Step 4 — Create Your First Bridge
 
 Inside Discord run:
 
@@ -220,26 +123,6 @@ It should appear in Discord.
 If both tests succeed, your bridge is working correctly.
 
 ---
-
-# ⚠️ Free Northflank Storage
-
-GroupCord currently uses SQLite to store bridge configurations.
-
-On Northflank's **free plan**, application storage is temporary.
-
-This means that **bridge configurations are reset whenever the application is redeployed**, such as after pushing a new update from GitHub.
-
-Don't worry—your deployment, bot, and GroupMe configuration are **not** lost.
-
-Simply run:
-
-```
-/setup
-```
-
-again for each bridge you want to reconnect.
-
-This usually takes less than a minute.
 
 > Future versions of GroupCord will support persistent databases to eliminate this limitation.
 
