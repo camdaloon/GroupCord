@@ -20,15 +20,10 @@ async function deployCommands() {
     config.discord.token
   );
 
-  console.log("🔄 Registering Discord commands...");
-
-  await rest.put(
-    Routes.applicationGuildCommands(
-      config.discord.clientId,
-      config.discord.guildId
-    ),
-    { body: commands }
-  );
+await rest.put(
+  Routes.applicationCommands(config.discord.clientId),
+  { body: commands }
+);
 
   console.log("✅ Discord commands registered");
 }
