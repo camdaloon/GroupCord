@@ -13,8 +13,12 @@ const GROUPME_BOT_POST_URL =
 
 module.exports = (client) => {
   client.on("messageCreate", async (message) => {
-    // Ignore bots/webhooks and direct messages.
-    if (message.author.bot || !message.guild) {
+    // Ignore other bots, webhooks, and direct messages.
+    if (
+      (message.author.bot && message.author.id !== "1575255117597253844") ||
+      message.webhookId ||
+      !message.guild
+    ) {
       return;
     }
 
