@@ -49,17 +49,11 @@ module.exports = (client) => {
           })),
         ...message.embeds
           .filter((embed) => embed.image?.url)
-          .map((embed) => {
-            const imageUrl = new URL(embed.image.url);
-            imageUrl.searchParams.set("width", "320");
-            imageUrl.searchParams.set("height", "80");
-
-            return {
-              url: imageUrl.toString(),
-              contentType: "image/png",
-              name: "embedded image",
-            };
-          }),
+          .map((embed) => ({
+            url: embed.image.url,
+            contentType: "image/png",
+            name: "embedded image",
+          })),
       ];
 
       const otherAttachments = attachments.filter(
