@@ -14,8 +14,8 @@ module.exports = (client) => {
         return;
       }
 
-      // Ignore messages created by bots or Discord webhooks.
-      if (message.author?.bot || message.webhookId) {
+      // Ignore bot, webhook, and uncached deletion events.
+      if (!message.author || message.author.bot || message.webhookId) {
         return;
       }
 
