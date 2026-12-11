@@ -35,8 +35,12 @@ module.exports = {
             embed.addFields({
                 name: `<#${bridge.channel_id}>`,
                 value:
-`GroupMe Bot:
-`${bridge.groupme_bot_id.slice(0,4)}••••${bridge.groupme_bot_id.slice(-4)}``,
+                    "GroupMe Bot:\n" +
+                    "`" +
+                    bridge.groupme_bot_id.slice(0, 4) +
+                    "••••" +
+                    bridge.groupme_bot_id.slice(-4) +
+                    "`",
             });
 
         }
