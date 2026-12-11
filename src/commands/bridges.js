@@ -4,23 +4,23 @@ const {
 } = require("discord.js");
 
 const {
-    getAllBridges,
+    getBridgesForGuild,
 } = require("../database/database");
 
 module.exports = {
 
     data: new SlashCommandBuilder()
         .setName("bridges")
-        .setDescription("View every configured bridge."),
+        .setDescription("View bridges configured in this Discord server."),
 
     async execute(interaction) {
 
-        const bridges = getAllBridges();
+        const bridges = getBridgesForGuild(interaction.guildId);
 
         if (bridges.length === 0) {
 
             return interaction.reply({
-                content: "No bridges have been configured.",
+                content: "No bridges have been configured in this server.",
                 ephemeral: true,
             });
 
@@ -35,9 +35,8 @@ module.exports = {
             embed.addFields({
                 name: `<#${bridge.channel_id}>`,
                 value:
-`Guild ID: \`${bridge.guild_id}\`
-GroupMe Bot:
-\`${bridge.groupme_bot_id.slice(0,4)}••••${bridge.groupme_bot_id.slice(-4)}\``,
+`GroupMe Bot:
+`${bridge.groupme_bot_id.slice(0,4)}••••${bridge.groupme_bot_id.slice(-4)}``,
             });
 
         }
