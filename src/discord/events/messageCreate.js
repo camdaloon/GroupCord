@@ -102,12 +102,18 @@ module.exports = (client) => {
         message.content
       );
 
+      const embedDescriptions = message.embeds
+        .map((embed) => embed.description)
+        .filter(Boolean)
+        .map((description) => convertCustomEmojis(description));
+
       const forwardedText = [
         `💬 ${displayName}`,
         `#${message.channel.name}`,
         "",
         replyQuote,
         convertedContent,
+        ...embedDescriptions,
         ...extraUrls,
       ]
         .filter(
