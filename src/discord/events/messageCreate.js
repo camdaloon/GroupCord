@@ -37,10 +37,24 @@ module.exports = (client) => {
         ...message.attachments.values(),
       ];
 
-      const imageAttachments = attachments.filter(
-        (attachment) =>
-          attachment.contentType?.startsWith("image/")
-      );
+      const imageSources = [
+        ...attachments
+          .filter((attachment) =>
+            attachment.contentType?.startsWith("image/")
+          )
+          .map((attachment) => ({
+            url: attachment.url,
+            contentType: attachment.contentType,
+            name: attachment.name,
+          })),
+        ...message.embeds
+          .filter((embed) => embed.image?.url)
+          .map((embed) => ({
+            url: embed.image.url,
+            contentType: "image/png",
+            name: "embedded image",
+          })),
+      ];
 
       const otherAttachments = attachments.filter(
         (attachment) =>
@@ -50,12 +64,12 @@ module.exports = (client) => {
       const uploadedImages = [];
 
       // GroupMe bot posts reliably support one uploaded image.
-      for (const attachment of imageAttachments.slice(0, 1)) {
+      for (const image of imageSources.slice(0, 1)) {
         try {
           const groupMeImageUrl =
             await uploadImageToGroupMe(
-              attachment.url,
-              attachment.contentType
+              image.url,
+              image.contentType
             );
 
           uploadedImages.push({
@@ -64,19 +78,14 @@ module.exports = (client) => {
           });
         } catch (error) {
           console.error(
-            `Failed to upload Discord image "${attachment.name}" to GroupMe:`,
+            `Failed to upload Discord image "${image.name}" to GroupMe:`,
             error.response?.data || error.message
           );
         }
       }
 
       const extraUrls = [
-        // Additional images are forwarded as links.
-        ...imageAttachments
-          .slice(1)
-          .map((attachment) => attachment.url),
-
-        // Other files are forwarded as links.
+        ...imageSources.slice(1).map((image) => image.url),
         ...otherAttachments.map(
           (attachment) => attachment.url
         ),
